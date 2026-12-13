@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+# Stray pip/bytecode caches created inside backend by a bad cache setting
+backend/cachepip/
+backend/cachepycache/
+
+# Frontend build output
+.output/
+.wrangler/
+node_modules/
+dist/
+.env
+backend/data/*.json
+.DS_Store
+
+backend/app/data/*.json

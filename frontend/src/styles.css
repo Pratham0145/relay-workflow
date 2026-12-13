@@ -1,0 +1,251 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Nodra design system: one bright theme with a calm blue accent (no neon).
+ * Colour tokens live in :root (oklch) and are mapped to Tailwind utilities in
+ * @theme inline. Components use only these tokens.
+ */
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-panel: var(--panel);
+  --color-field: var(--field);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-expr: var(--expr);
+  --color-node-trigger: var(--node-trigger);
+  --color-node-http: var(--node-http);
+  --color-node-data: var(--node-data);
+  --color-node-flow: var(--node-flow);
+  --color-node-ai: var(--node-ai);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --shadow-node: 0 4px 14px -6px oklch(0.4 0.05 262 / 0.28);
+  --shadow-overlay: 0 30px 80px -24px oklch(0.3 0.06 262 / 0.4);
+}
+
+/* Bright theme: soft off-white surfaces, calm blue accent, muted status colours. */
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+
+  /* Surfaces */
+  --background: oklch(0.972 0.006 255);
+  --field: oklch(1 0 0);
+  --panel: oklch(0.992 0.003 255);
+  --card: oklch(1 0 0);
+  --popover: oklch(1 0 0);
+  --secondary: oklch(0.958 0.009 255);
+  --muted: oklch(0.953 0.009 255);
+  --accent: oklch(0.935 0.022 255);
+  --border: oklch(0.895 0.012 255);
+  --input: oklch(0.83 0.016 255);
+
+  --foreground: oklch(0.24 0.035 262);
+  --card-foreground: oklch(0.24 0.035 262);
+  --popover-foreground: oklch(0.24 0.035 262);
+  --secondary-foreground: oklch(0.28 0.035 262);
+  --muted-foreground: oklch(0.48 0.028 258);
+  --accent-foreground: oklch(0.24 0.04 262);
+
+  /* Blue accent and status colours */
+  --primary: oklch(0.55 0.17 258);
+  --primary-foreground: oklch(0.99 0.003 255);
+  --ring: oklch(0.55 0.17 258);
+  --success: oklch(0.54 0.13 152);
+  --warning: oklch(0.55 0.12 70);
+  --destructive: oklch(0.55 0.19 25);
+  --destructive-foreground: oklch(0.99 0.003 255);
+  --expr: oklch(0.5 0.11 178);
+
+  /* Node category colours */
+  --node-trigger: oklch(0.56 0.13 155);
+  --node-http: oklch(0.55 0.14 245);
+  --node-data: oklch(0.55 0.15 300);
+  --node-flow: oklch(0.6 0.13 65);
+  --node-ai: oklch(0.57 0.16 345);
+
+  --chart-1: var(--primary);
+  --chart-2: var(--success);
+  --chart-3: var(--warning);
+  --chart-4: var(--node-data);
+  --chart-5: var(--destructive);
+  --sidebar: var(--panel);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+}
+
+/* Thin scrollbars inside dense panels */
+@utility scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+}
+
+@keyframes nodra-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--primary) 0%, transparent);
+  }
+}
+
+@utility node-running {
+  animation: nodra-pulse 1.2s ease-in-out infinite;
+}
+
+/* Pill that follows the cursor while a data field is dragged */
+.nodra-drag-ghost {
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--primary);
+  background: var(--card);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* React Flow, themed with Nodra tokens */
+.react-flow {
+  --xy-background-color: var(--background);
+  --xy-background-pattern-dots-color-default: var(--input);
+  --xy-edge-stroke-default: oklch(0.68 0.03 262);
+  --xy-edge-stroke-selected-default: var(--primary);
+  --xy-edge-stroke-width-default: 1.75;
+  --xy-connectionline-stroke-default: var(--primary);
+  --xy-connectionline-stroke-width-default: 1.75;
+  --xy-handle-background-color-default: var(--card);
+  --xy-handle-border-color-default: var(--muted-foreground);
+  --xy-minimap-background-color-default: var(--panel);
+  --xy-minimap-mask-background-color-default: oklch(0.9 0.015 262 / 0.65);
+  --xy-minimap-node-background-color-default: var(--input);
+  --xy-controls-button-background-color-default: var(--card);
+  --xy-controls-button-background-color-hover-default: var(--accent);
+  --xy-controls-button-color-default: var(--foreground);
+  --xy-controls-button-color-hover-default: var(--foreground);
+  --xy-controls-button-border-color-default: var(--border);
+  --xy-selection-background-color-default: color-mix(in oklab, var(--primary) 12%, transparent);
+  --xy-selection-border-default: 1px dashed var(--primary);
+  --xy-attribution-background-color-default: transparent;
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  border-width: 1.5px;
+}
+
+.react-flow__handle:hover,
+.react-flow__handle.connectingto {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.react-flow__minimap,
+.react-flow__controls {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.react-flow__edge.edge-success .react-flow__edge-path {
+  stroke: var(--success);
+}
+
+.react-flow__edge.edge-error .react-flow__edge-path {
+  stroke: var(--destructive);
+}
+
+.react-flow__edge.edge-running .react-flow__edge-path {
+  stroke: var(--primary);
+}
+
+.react-flow__attribution a {
+  color: var(--muted-foreground);
+}
